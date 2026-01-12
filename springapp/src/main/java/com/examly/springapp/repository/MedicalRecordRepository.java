@@ -14,4 +14,6 @@ public interface MedicalRecordRepository extends JpaRepository<MedicalRecord, Lo
 
     @Query("SELECT m FROM MedicalRecord m WHERE m.patientId = :patientId or m.patientId is NULL")
     List<MedicalRecord> findByPatientId(@Param("patientId") Long patientId);
+
+    List<MedicalRecord> getMedicalRecordsByPatientId(Long patientId);
 }

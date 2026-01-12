@@ -10,6 +10,7 @@ import com.examly.springapp.model.MedicalRecord;
 import com.examly.springapp.service.MedicalRecordService;
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/medicalrecords")
 public class MedicalRecordController {
 
@@ -57,4 +58,11 @@ public ResponseEntity<?> getMedicalRecordsByPatient(
 
         return ResponseEntity.ok(updated);
     }
+    @GetMapping("/ai-summary/{patientId}")
+public ResponseEntity<String> getAiSummary(@PathVariable Long patientId) {
+
+    String summary = medicalRecordService.generateAiSummary(patientId);
+    return ResponseEntity.ok(summary);
+}
+
 }

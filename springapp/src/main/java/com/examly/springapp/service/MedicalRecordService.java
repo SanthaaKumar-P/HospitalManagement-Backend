@@ -14,5 +14,5 @@ public interface MedicalRecordService {
 
     List<MedicalRecord> getMedicalRecordsByPatientId(Long patientId); // 🔴 REQUIRED
 
-    
+    String generateAiSummary(Long patientId);
 }

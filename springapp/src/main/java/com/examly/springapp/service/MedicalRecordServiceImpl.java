@@ -42,5 +42,43 @@ public class MedicalRecordServiceImpl implements MedicalRecordService {
 
         return medicalRecordRepository.save(existing);
     }
+    public String generateAiSummary(Long patientId) {
+
+    List<MedicalRecord> records =
+            medicalRecordRepository.getMedicalRecordsByPatientId(patientId);
+
+    if (records.isEmpty()) {
+        return "No medical history available for this patient.";
+    }
+
+    StringBuilder summary = new StringBuilder(
+            "AI Medical Summary: The patient has been treated for "
+    );
+
+    for (int i = 0; i < records.size(); i++) {
+        MedicalRecord r = records.get(i);
+        summary.append(r.getDiagnosis());
+
+        if (i < records.size() - 1) {
+            summary.append(", ");
+        }
+    }
+
+    summary.append(". Treatment included ");
+
+    for (int i = 0; i < records.size(); i++) {
+        MedicalRecord r = records.get(i);
+        summary.append(r.getPrescription());
+
+        if (i < records.size() - 1) {
+            summary.append(", ");
+        }
+    }
+
+    summary.append(". Regular monitoring is advised.");
+
+    return summary.toString();
+}
+
 }
 

@@ -14,6 +14,7 @@ import com.examly.springapp.model.Doctor;
 import com.examly.springapp.service.DoctorService;
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/doctors")
 public class DoctorController {
 
@@ -81,4 +82,18 @@ public ResponseEntity<Doctor> createDoctor(@RequestBody(required = false) Doctor
         doctorService.deleteDoctor(id);
         return ResponseEntity.ok().build();
     }
+
+    @GetMapping("/ai-recommend/{specialization}")
+public ResponseEntity<?> recommendDoctor(
+        @PathVariable String specialization) {
+
+    Doctor doctor = doctorService.recommendDoctor(specialization);
+
+    if (doctor == null) {
+        return ResponseEntity.noContent().build();
+    }
+
+    return ResponseEntity.ok(doctor);
+}
+
 }

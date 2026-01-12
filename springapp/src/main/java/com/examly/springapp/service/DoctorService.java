@@ -20,5 +20,7 @@ public interface DoctorService {
     List<Doctor> getAllDoctors();
 
     Doctor getDoctorById(Long doctorId);
+
+    Doctor recommendDoctor(String specialization);
 }
 

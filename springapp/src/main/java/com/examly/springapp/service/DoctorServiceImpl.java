@@ -68,4 +68,15 @@ public Doctor updateDoctor(Long id, Doctor doctor) {
     public void deleteDoctor(Long id) {
         doctorRepository.deleteById(id);
     }
+
+    public Doctor recommendDoctor(String specialization) {
+
+    List<Doctor> doctors = doctorRepository.findBySpecializationIgnoreCase(specialization);
+
+    if (doctors.isEmpty()) return null;
+
+    // Simple AI rule: return first matching doctor
+    return doctors.get(0);
+}
+
 }
